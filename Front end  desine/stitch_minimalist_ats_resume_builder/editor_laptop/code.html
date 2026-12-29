@@ -1,0 +1,592 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Editor — DraftPaper</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ink': '#1B2430',
+        'ink-muted': '#565F6D',
+        'desk': '#E9EDF2',
+        'desk-hover': '#DCE2EA',
+        'paper': '#FFFFFF',
+        'pen': '#2447B3',
+        'on-pen': '#FFFFFF',
+        'pen-container': '#EFEFFF',
+        'on-pen-container': '#001551',
+        'ok': '#1E7A4C',
+        'on-ok': '#FFFFFF',
+        'ok-container': '#EBF7F0',
+        'on-ok-container': '#00391F',
+        'warn': '#A8432A',
+        'on-warn': '#FFFFFF',
+        'warn-container': '#FFEDE9',
+        'on-warn-container': '#621100',
+        'outline': '#8891A0',
+        'outline-variant': '#D0D7E2',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Source Sans 3"', 'sans-serif'],
+        'headline': ['"Source Sans 3"', 'sans-serif'],
+        'title': ['"Source Sans 3"', 'sans-serif'],
+        'body': ['"Source Sans 3"', 'sans-serif'],
+        'label': ['"Source Sans 3"', 'sans-serif'],
+        'resume': ['"Source Sans 3"', 'sans-serif'],
+        'serif': ['"Source Serif 4"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['13px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'resume-name': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'serif-name': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'resume-heading': ['13px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'resume-body': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'serif-body': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'resume-meta': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-desk text-ink font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Editor Top Bar: Logo | Saved ✓ | Template | [Download] -->
+  <header class="bg-paper border-b border-outline-variant sticky top-0 z-20">
+    <div class="max-w-7xl mx-auto px-lg min-h-14 py-xs flex flex-wrap items-center justify-between gap-sm md:gap-md">
+      <div class="flex items-center gap-md md:gap-lg">
+        <a href="../home/Home.html" class="inline-flex items-center gap-sm min-h-11 text-ink font-headline text-title-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-pen rounded">
+          <span class="material-symbols-outlined text-pen" aria-hidden="true">description</span>
+          <span data-design-text-token="title-md">DraftPaper</span>
+        </a>
+        <div id="save-status" role="status" aria-live="polite" class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-ok-container text-ok font-label text-label-sm">
+          <span class="material-symbols-outlined text-body-sm" aria-hidden="true">check</span>
+          <span id="save-label" data-design-text-token="label-sm">Saved</span>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-sm">
+        <button type="button" id="template-cycle-btn" onclick="cycleTemplate()" class="inline-flex items-center gap-xs min-h-11 px-md rounded bg-paper border border-outline-variant text-ink font-label text-label-md hover:bg-desk focus-visible:outline focus-visible:outline-2 focus-visible:outline-pen">
+          <span class="material-symbols-outlined text-body-lg text-ink-muted" aria-hidden="true">style</span>
+          <span data-design-text-token="label-md">Template: <span id="template-name">Modern</span></span>
+        </button>
+
+        <a href="../download/Download.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-sm min-h-11 px-lg py-sm rounded bg-pen text-on-pen font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-on-pen-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pen">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">download</span>
+          <span data-design-text-token="label-lg">Download</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace: Tablet = Sections top row + 2-col; Laptop (lg) = 3-pane (Sections | Form | Live A4 Preview) -->
+  <div class="flex-1 max-w-7xl w-full mx-auto px-lg py-xl grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[200px_minmax(0,1fr)_minmax(0,1.15fr)] gap-xl items-start">
+
+    <!-- Sections Navigation (Top row on Tablet, Left Rail on Laptop) -->
+    <nav aria-label="Resume sections" class="md:col-span-2 lg:col-span-1 bg-paper border border-outline-variant rounded-md p-sm flex flex-row lg:flex-col gap-xs overflow-x-auto">
+      <button type="button" data-section="personal" onclick="switchSection(&#39;personal&#39;)" aria-current="step" class="section-tab flex items-center gap-sm min-h-11 px-md rounded text-left font-label text-label-md bg-pen-container text-pen focus-visible:outline focus-visible:outline-2 focus-visible:outline-pen">
+        <span class="material-symbols-outlined text-body-lg" aria-hidden="true">person</span>
+        <span data-design-text-token="label-md">Personal</span>
+      </button>
+      <button type="button" data-section="summary" onclick="switchSection(&#39;summary&#39;)" class="section-tab flex items-center gap-sm min-h-11 px-md rounded text-left font-label text-label-md text-ink-muted hover:bg-desk hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-pen">
+        <span class="material-symbols-outlined text-body-lg" aria-hidden="true">notes</span>
+        <span data-design-text-token="label-md">Summary</span>
+      </button>
+      <button type="button" data-section="experience" onclick="switchSection(&#39;experience&#39;)" class="section-tab flex items-center gap-sm min-h-11 px-md rounded text-left font-label text-label-md text-ink-muted hover:bg-desk hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-pen">
+        <span class="material-symbols-outlined text-body-lg" aria-hidden="true">work</span>
+        <span data-design-text-token="label-md">Experience</span>
+      </button>
+      <button type="button" data-section="education" onclick="switchSection(&#39;education&#39;)" class="section-tab flex items-center gap-sm min-h-11 px-md rounded text-left font-label text-label-md text-ink-muted hover:bg-desk hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-pen">
+        <span class="material-symbols-outlined text-body-lg" aria-hidden="true">school</span>
+        <span data-design-text-token="label-md">Education</span>
+      </button>
+      <button type="button" data-section="skills" onclick="switchSection(&#39;skills&#39;)" class="section-tab flex items-center gap-sm min-h-11 px-md rounded text-left font-label text-label-md text-ink-muted hover:bg-desk hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-pen">
+        <span class="material-symbols-outlined text-body-lg" aria-hidden="true">build</span>
+        <span data-design-text-token="label-md">Skills</span>
+      </button>
+      <button type="button" data-section="projects" onclick="switchSection(&#39;projects&#39;)" class="section-tab flex items-center gap-sm min-h-11 px-md rounded text-left font-label text-label-md text-ink-muted hover:bg-desk hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-pen">
+        <span class="material-symbols-outlined text-body-lg" aria-hidden="true">folder_open</span>
+        <span data-design-text-token="label-md">Projects</span>
+      </button>
+    </nav>
+
+    <!-- Center Form Column -->
+    <main class="bg-paper border border-outline-variant rounded-md p-xl flex flex-col gap-xl">
+
+      <!-- Undo Banner (hidden until an item is deleted) -->
+      <div id="undo-banner" hidden role="status" class="flex items-center justify-between gap-md px-md py-sm rounded bg-ink text-paper">
+        <span id="undo-text" data-design-text-token="body-sm" class="font-body text-body-sm">Removed entry.</span>
+        <button type="button" onclick="undoDelete()" class="inline-flex items-center min-h-11 px-md rounded font-label text-label-md text-pen-container hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-paper">
+          <span data-design-text-token="label-md">Undo</span>
+        </button>
+      </div>
+
+      <!-- Panel: Personal -->
+      <section id="panel-personal" class="section-panel flex flex-col gap-lg">
+        <div>
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-ink">Personal details</h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-ink-muted text-balance">How employers can reach you. Photos stay off by default for ATS.</p>
+        </div>
+
+        <div class="flex flex-col gap-lg">
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-xs w-full">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-ink">Full name</span>
+            <input id="input-name" type="text" value="Priya Nair" placeholder="Priya Nair" oninput="syncPreview()" class="w-full min-h-11 px-md py-sm rounded bg-paper border border-outline text-ink font-body text-body-lg placeholder:text-ink-muted focus:border-pen focus:outline focus:outline-2 focus:outline-pen focus:outline-offset-0">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-ink-muted">Example: Priya Nair</span>
+          </label>
+
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-xs w-full">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-ink">Email</span>
+            <input id="input-email" type="email" value="priya.nair@gmail.com" placeholder="name@example.com" inputmode="email" oninput="validateEmail(); syncPreview()" class="w-full min-h-11 px-md py-sm rounded bg-paper border border-outline text-ink font-body text-body-lg placeholder:text-ink-muted focus:border-pen focus:outline focus:outline-2 focus:outline-pen focus:outline-offset-0">
+            <span id="email-hint" data-design-text-token="body-sm" class="font-body text-body-sm text-ink-muted">Example: priya.nair@gmail.com</span>
+            <span id="email-error" hidden role="alert" data-design-text-token="body-sm" class="inline-flex items-center gap-xs font-body text-body-sm text-warn">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">error</span>
+              <span>Enter an email like name@example.com</span>
+            </span>
+          </label>
+
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-xs w-full">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-ink">Phone</span>
+            <input id="input-phone" type="tel" value="(206) 555-0194" placeholder="(206) 555-0194" inputmode="tel" oninput="syncPreview()" class="w-full min-h-11 px-md py-sm rounded bg-paper border border-outline text-ink font-body text-body-lg placeholder:text-ink-muted focus:border-pen focus:outline focus:outline-2 focus:outline-pen focus:outline-offset-0">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-ink-muted">Example: (206) 555-0194</span>
+          </label>
+
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-xs w-full">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-ink">City and state</span>
+            <input id="input-location" type="text" value="Seattle, WA" placeholder="Seattle, WA" oninput="syncPreview()" class="w-full min-h-11 px-md py-sm rounded bg-paper border border-outline text-ink font-body text-body-lg placeholder:text-ink-muted focus:border-pen focus:outline focus:outline-2 focus:outline-pen focus:outline-offset-0">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-ink-muted">Example: Seattle, WA</span>
+          </label>
+
+          <!-- Photo optional and off by default -->
+          <label class="flex items-center justify-between gap-md p-md rounded bg-desk border border-outline-variant cursor-pointer">
+            <div>
+              <p data-design-text-token="label-md" class="font-label text-label-md text-ink">Include photo (optional)</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-ink-muted">Off by default—recommended for US/ATS applications.</p>
+            </div>
+            <input id="toggle-photo" type="checkbox" onchange="syncPreview()" aria-label="Include photo" class="w-6 h-6 rounded border-outline text-pen focus:ring-pen">
+          </label>
+        </div>
+      </section>
+
+      <!-- Panel: Summary -->
+      <section id="panel-summary" hidden class="section-panel flex flex-col gap-lg">
+        <div>
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-ink">Summary</h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-ink-muted">Two or three plain sentences about your role and strengths.</p>
+        </div>
+        <label class="flex flex-col gap-xs w-full">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-ink">Professional summary</span>
+          <textarea id="input-summary" rows="4" oninput="syncPreview()" placeholder="Product-minded software engineer with 4 years of experience..." class="w-full px-md py-sm rounded bg-paper border border-outline text-ink font-body text-body-lg placeholder:text-ink-muted focus:border-pen focus:outline focus:outline-2 focus:outline-pen">Product-minded software engineer with 4 years of experience building accessible web applications and reliable backend services.</textarea>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-ink-muted">Example: Software engineer with 4 years of experience in TypeScript and accessibility.</span>
+        </label>
+      </section>
+
+      <!-- Panel: Experience -->
+      <section id="panel-experience" hidden class="section-panel flex flex-col gap-lg">
+        <div>
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-ink">Experience</h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-ink-muted">Most recent job first. Use Move up or Move down to reorder.</p>
+        </div>
+        <div id="experience-list" class="flex flex-col gap-md">
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-paper border border-outline-variant rounded-md p-lg flex flex-col gap-md">
+            <header class="flex items-start justify-between gap-md">
+              <div>
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-ink">Software Engineer</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-ink-muted">Northwind Health · 2022 – Present</p>
+              </div>
+              <div class="flex items-center gap-xs">
+                <button type="button" onclick="moveCard(this, -1)" aria-label="Move job up" class="inline-flex items-center justify-center min-w-11 min-h-11 rounded border border-outline-variant bg-paper text-ink hover:bg-desk focus-visible:outline focus-visible:outline-2 focus-visible:outline-pen">
+                  <span class="material-symbols-outlined text-title-md">arrow_upward</span>
+                </button>
+                <button type="button" onclick="moveCard(this, 1)" aria-label="Move job down" class="inline-flex items-center justify-center min-w-11 min-h-11 rounded border border-outline-variant bg-paper text-ink hover:bg-desk focus-visible:outline focus-visible:outline-2 focus-visible:outline-pen">
+                  <span class="material-symbols-outlined text-title-md">arrow_downward</span>
+                </button>
+                <button type="button" onclick="deleteCard(this, &#39;Software Engineer&#39;)" aria-label="Delete job" class="inline-flex items-center justify-center min-w-11 min-h-11 rounded border border-outline-variant bg-paper text-warn hover:bg-warn-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-warn">
+                  <span class="material-symbols-outlined text-title-md">delete</span>
+                </button>
+              </div>
+            </header>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-ink">Built accessible patient intake forms in TypeScript, cutting completion time by 28%.</p>
+          </article>
+        </div>
+        <button onclick="addExperienceCard()" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-sm min-h-11 px-lg py-md rounded bg-pen-container text-pen font-label text-label-lg hover:bg-desk focus-visible:outline focus-visible:outline-2 focus-visible:outline-pen w-fit">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+          <span data-design-text-token="label-lg">Add job</span>
+        </button>
+      </section>
+
+      <!-- Panel: Education -->
+      <section id="panel-education" hidden class="section-panel flex flex-col gap-lg">
+        <div>
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-ink">Education</h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-ink-muted">List your degree, school, and graduation year.</p>
+        </div>
+        <div id="education-list" class="flex flex-col gap-md">
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-paper border border-outline-variant rounded-md p-lg flex flex-col gap-md">
+            <header class="flex items-start justify-between gap-md">
+              <div>
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-ink">University of Washington</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-ink-muted">B.S. in Computer Science · 2018 – 2022</p>
+              </div>
+              <div class="flex items-center gap-xs">
+                <button type="button" onclick="moveCard(this, -1)" aria-label="Move education up" class="inline-flex items-center justify-center min-w-11 min-h-11 rounded border border-outline-variant bg-paper text-ink hover:bg-desk focus-visible:outline focus-visible:outline-2 focus-visible:outline-pen">
+                  <span class="material-symbols-outlined text-title-md">arrow_upward</span>
+                </button>
+                <button type="button" onclick="moveCard(this, 1)" aria-label="Move education down" class="inline-flex items-center justify-center min-w-11 min-h-11 rounded border border-outline-variant bg-paper text-ink hover:bg-desk focus-visible:outline focus-visible:outline-2 focus-visible:outline-pen">
+                  <span class="material-symbols-outlined text-title-md">arrow_downward</span>
+                </button>
+                <button type="button" onclick="deleteCard(this, &#39;University of Washington&#39;)" aria-label="Delete education" class="inline-flex items-center justify-center min-w-11 min-h-11 rounded border border-outline-variant bg-paper text-warn hover:bg-warn-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-warn">
+                  <span class="material-symbols-outlined text-title-md">delete</span>
+                </button>
+              </div>
+            </header>
+          </article>
+        </div>
+        <button onclick="addEducationCard()" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-sm min-h-11 px-lg py-md rounded bg-pen-container text-pen font-label text-label-lg hover:bg-desk focus-visible:outline focus-visible:outline-2 focus-visible:outline-pen w-fit">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+          <span data-design-text-token="label-lg">Add education</span>
+        </button>
+      </section>
+
+      <!-- Panel: Skills -->
+      <section id="panel-skills" hidden class="section-panel flex flex-col gap-lg">
+        <div>
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-ink">Skills</h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-ink-muted">Plain comma-separated text—no rating bars so ATS software reads every skill.</p>
+        </div>
+        <label class="flex flex-col gap-xs w-full">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-ink">Key skills</span>
+          <textarea id="input-skills" rows="3" oninput="syncPreview()" class="w-full px-md py-sm rounded bg-paper border border-outline text-ink font-body text-body-lg focus:border-pen focus:outline focus:outline-2 focus:outline-pen">TypeScript, React, HTML/CSS, Accessibility (WCAG AA), Node.js, PostgreSQL</textarea>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-ink-muted">Example: TypeScript, React, SQL, Technical Writing</span>
+        </label>
+      </section>
+
+      <!-- Panel: Projects -->
+      <section id="panel-projects" hidden class="section-panel flex flex-col gap-lg">
+        <div>
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-ink">Projects</h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-ink-muted">Highlight personal, open-source, or academic projects.</p>
+        </div>
+        <div id="projects-list" class="flex flex-col gap-md">
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-paper border border-outline-variant rounded-md p-lg flex flex-col gap-md">
+            <header class="flex items-start justify-between gap-md">
+              <div>
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-ink">PlainForm Validator</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-ink-muted">Open-source accessible form helper · TypeScript</p>
+              </div>
+              <div class="flex items-center gap-xs">
+                <button type="button" onclick="moveCard(this, -1)" aria-label="Move project up" class="inline-flex items-center justify-center min-w-11 min-h-11 rounded border border-outline-variant bg-paper text-ink hover:bg-desk focus-visible:outline focus-visible:outline-2 focus-visible:outline-pen">
+                  <span class="material-symbols-outlined text-title-md">arrow_upward</span>
+                </button>
+                <button type="button" onclick="moveCard(this, 1)" aria-label="Move project down" class="inline-flex items-center justify-center min-w-11 min-h-11 rounded border border-outline-variant bg-paper text-ink hover:bg-desk focus-visible:outline focus-visible:outline-2 focus-visible:outline-pen">
+                  <span class="material-symbols-outlined text-title-md">arrow_downward</span>
+                </button>
+                <button type="button" onclick="deleteCard(this, &#39;PlainForm Validator&#39;)" aria-label="Delete project" class="inline-flex items-center justify-center min-w-11 min-h-11 rounded border border-outline-variant bg-paper text-warn hover:bg-warn-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-warn">
+                  <span class="material-symbols-outlined text-title-md">delete</span>
+                </button>
+              </div>
+            </header>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-ink">Zero-dependency ARIA error-linking utility with 1.4k weekly downloads.</p>
+          </article>
+        </div>
+        <button onclick="addProjectCard()" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-sm min-h-11 px-lg py-md rounded bg-pen-container text-pen font-label text-label-lg hover:bg-desk focus-visible:outline focus-visible:outline-2 focus-visible:outline-pen w-fit">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+          <span data-design-text-token="label-lg">Add project</span>
+        </button>
+      </section>
+
+      <!-- Form Footer: [Back] [Next] -->
+      <div class="flex items-center justify-between gap-md pt-lg border-t border-outline-variant">
+        <button type="button" onclick="stepSection(-1)" class="inline-flex items-center justify-center gap-sm min-h-11 px-xl py-md rounded bg-paper border border-outline-variant text-ink font-label text-label-lg hover:bg-desk focus-visible:outline focus-visible:outline-2 focus-visible:outline-pen">
+          <span data-design-text-token="label-lg">Back</span>
+        </button>
+        <button id="next-btn" type="button" onclick="stepSection(1)" class="inline-flex items-center justify-center gap-sm min-h-11 px-xl py-md rounded bg-pen text-on-pen font-label text-label-lg hover:bg-on-pen-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pen">
+          <span data-design-text-token="label-lg">Next</span>
+        </button>
+        <a id="review-download-link" href="../download/Download.html" hidden class="inline-flex items-center justify-center gap-sm min-h-11 px-xl py-md rounded bg-pen text-on-pen font-label text-label-lg hover:bg-on-pen-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pen">
+          <span data-design-text-token="label-lg">Review &amp; Download</span>
+        </a>
+      </div>
+    </main>
+
+    <!-- Right Column: Live A4 Resume Preview -->
+    <aside aria-label="Live A4 resume preview" class="flex flex-col gap-sm">
+      <div class="flex items-center justify-between">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-ink-muted">Live A4 preview · Selectable text</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-ink-muted">Single column · ATS-safe</span>
+      </div>
+
+      <article id="a4-sheet" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-paper rounded-sm p-2xl border border-outline-variant shadow-lg flex flex-col gap-lg">
+        <header id="preview-header" class="border-b-2 border-ink pb-md flex items-center justify-between gap-md">
+          <div class="flex-1">
+            <h2 id="preview-name" data-design-text-token="resume-name" class="font-resume text-resume-name text-ink">Priya Nair</h2>
+            <p id="preview-contact" data-design-text-token="resume-meta" class="font-resume text-resume-meta text-ink-muted">Seattle, WA · priya.nair@gmail.com · (206) 555-0194</p>
+          </div>
+          <div id="preview-photo" hidden class="w-14 h-14 rounded-sm bg-desk border border-outline-variant flex items-center justify-center font-label text-label-md text-ink-muted shrink-0">PN</div>
+        </header>
+
+        <section class="flex flex-col gap-xs">
+          <h3 data-design-text-token="resume-heading" class="font-resume text-resume-heading uppercase text-pen">Summary</h3>
+          <p id="preview-summary" data-design-text-token="resume-body" class="font-resume text-resume-body text-ink">Product-minded software engineer with 4 years of experience building accessible web applications and reliable backend services.</p>
+        </section>
+
+        <div id="preview-order-wrap" class="flex flex-col gap-lg">
+          <section id="sec-exp" class="flex flex-col gap-xs">
+            <h3 data-design-text-token="resume-heading" class="font-resume text-resume-heading uppercase text-pen">Experience</h3>
+            <div>
+              <div class="flex items-baseline justify-between gap-sm">
+                <p data-design-text-token="label-md" class="font-resume text-label-md text-ink">Software Engineer · Northwind Health</p>
+                <span data-design-text-token="resume-meta" class="font-resume text-resume-meta text-ink-muted">2022 – Present</span>
+              </div>
+              <p data-design-text-token="resume-body" class="font-resume text-resume-body text-ink mt-xs text-balance">Built accessible patient intake forms in TypeScript, cutting completion time by 28%.</p>
+            </div>
+          </section>
+
+          <section id="sec-edu" class="flex flex-col gap-xs">
+            <h3 data-design-text-token="resume-heading" class="font-resume text-resume-heading uppercase text-pen">Education</h3>
+            <div class="flex items-baseline justify-between gap-sm">
+              <p data-design-text-token="resume-body" class="font-resume text-resume-body text-ink">B.S. in Computer Science · University of Washington</p>
+              <span data-design-text-token="resume-meta" class="font-resume text-resume-meta text-ink-muted">2018 – 2022</span>
+            </div>
+          </section>
+
+          <section id="sec-proj" class="flex flex-col gap-xs">
+            <h3 data-design-text-token="resume-heading" class="font-resume text-resume-heading uppercase text-pen">Projects</h3>
+            <div>
+              <p data-design-text-token="label-md" class="font-resume text-label-md text-ink">PlainForm Validator</p>
+              <p data-design-text-token="resume-body" class="font-resume text-resume-body text-ink">Zero-dependency ARIA error-linking utility with 1.4k weekly downloads.</p>
+            </div>
+          </section>
+        </div>
+
+        <section class="flex flex-col gap-xs">
+          <h3 data-design-text-token="resume-heading" class="font-resume text-resume-heading uppercase text-pen">Skills</h3>
+          <p id="preview-skills" data-design-text-token="resume-body" class="font-resume text-resume-body text-ink">TypeScript, React, HTML/CSS, Accessibility (WCAG AA), Node.js, PostgreSQL</p>
+        </section>
+      </article>
+    </aside>
+
+  </div>
+
+  <script>
+    var sections = ['personal', 'summary', 'experience', 'education', 'skills', 'projects'];
+    var currentIdx = 0;
+    var lastRemoved = null;
+    var templates = ['modern', 'classic', 'fresher'];
+    var templateIdx = 0;
+
+    function switchSection(id) {
+      currentIdx = sections.indexOf(id);
+      document.querySelectorAll('.section-panel').forEach(function (el) { el.hidden = el.id !== 'panel-' + id; });
+      document.querySelectorAll('.section-tab').forEach(function (tab) {
+        var active = tab.getAttribute('data-section') === id;
+        tab.classList.toggle('bg-pen-container', active);
+        tab.classList.toggle('text-pen', active);
+        tab.classList.toggle('text-ink-muted', !active);
+        if (active) tab.setAttribute('aria-current', 'step'); else tab.removeAttribute('aria-current');
+      });
+      var isLast = currentIdx === sections.length - 1;
+      var nextBtn = document.getElementById('next-btn');
+      var reviewLink = document.getElementById('review-download-link');
+      if (nextBtn) nextBtn.hidden = isLast;
+      if (reviewLink) reviewLink.hidden = !isLast;
+    }
+
+    function stepSection(delta) {
+      var next = Math.max(0, Math.min(sections.length - 1, currentIdx + delta));
+      switchSection(sections[next]);
+    }
+
+    function validateEmail() {
+      var input = document.getElementById('input-email');
+      var err = document.getElementById('email-error');
+      var valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value.trim());
+      err.hidden = valid;
+      input.setAttribute('aria-invalid', valid ? 'false' : 'true');
+      input.classList.toggle('border-warn', !valid);
+      input.classList.toggle('border-2', !valid);
+      input.classList.toggle('border-outline', valid);
+    }
+
+    function saveDraft() {
+      var payload = {
+        name: document.getElementById('input-name').value,
+        email: document.getElementById('input-email').value,
+        phone: document.getElementById('input-phone').value,
+        location: document.getElementById('input-location').value,
+        summary: document.getElementById('input-summary').value,
+        skills: document.getElementById('input-skills').value,
+        template: templates[templateIdx]
+      };
+      try { localStorage.setItem('draftpaper_resume', JSON.stringify(payload)); } catch (e) {}
+      var lbl = document.getElementById('save-label');
+      if (lbl) {
+        lbl.textContent = 'Saving...';
+        setTimeout(function () { lbl.textContent = 'Saved'; }, 250);
+      }
+    }
+
+    function syncPreview() {
+      var name = document.getElementById('input-name').value || 'Your Name';
+      var email = document.getElementById('input-email').value || 'name@example.com';
+      var phone = document.getElementById('input-phone').value || '';
+      var loc = document.getElementById('input-location').value || '';
+      document.getElementById('preview-name').textContent = name;
+      document.getElementById('preview-contact').textContent = [loc, email, phone].filter(Boolean).join(' · ');
+      document.getElementById('preview-summary').textContent = document.getElementById('input-summary').value;
+      document.getElementById('preview-skills').textContent = document.getElementById('input-skills').value;
+      var photoOn = document.getElementById('toggle-photo').checked;
+      document.getElementById('preview-photo').hidden = !photoOn;
+      saveDraft();
+    }
+
+    function moveCard(btn, dir) {
+      var card = btn.closest('article');
+      var parent = card.parentElement;
+      if (dir < 0 && card.previousElementSibling) parent.insertBefore(card, card.previousElementSibling);
+      if (dir > 0 && card.nextElementSibling) parent.insertBefore(card.nextElementSibling, card);
+      saveDraft();
+    }
+
+    function deleteCard(btn, title) {
+      var card = btn.closest('article');
+      lastRemoved = { node: card, parent: card.parentElement, next: card.nextElementSibling };
+      card.remove();
+      document.getElementById('undo-text').textContent = 'Removed "' + title + '".';
+      document.getElementById('undo-banner').hidden = false;
+      saveDraft();
+    }
+
+    function undoDelete() {
+      if (!lastRemoved) return;
+      lastRemoved.parent.insertBefore(lastRemoved.node, lastRemoved.next);
+      lastRemoved = null;
+      document.getElementById('undo-banner').hidden = true;
+      saveDraft();
+    }
+
+    function addExperienceCard() {
+      var list = document.getElementById('experience-list');
+      var card = document.createElement('article');
+      card.className = 'bg-paper border border-outline-variant rounded-md p-lg flex flex-col gap-md';
+      card.innerHTML = '<header class="flex items-start justify-between gap-md"><div><h2 class="font-title text-title-md text-ink">Frontend Developer</h2><p class="font-body text-body-sm text-ink-muted">Civic Labs · 2020 – 2022</p></div><div class="flex items-center gap-xs"><button type="button" onclick="moveCard(this, -1)" aria-label="Move job up" class="inline-flex items-center justify-center min-w-11 min-h-11 rounded border border-outline-variant bg-paper text-ink hover:bg-desk"><span class="material-symbols-outlined text-title-md">arrow_upward</span></button><button type="button" onclick="moveCard(this, 1)" aria-label="Move job down" class="inline-flex items-center justify-center min-w-11 min-h-11 rounded border border-outline-variant bg-paper text-ink hover:bg-desk"><span class="material-symbols-outlined text-title-md">arrow_downward</span></button><button type="button" onclick="deleteCard(this, \'Frontend Developer\')" aria-label="Delete job" class="inline-flex items-center justify-center min-w-11 min-h-11 rounded border border-outline-variant bg-paper text-warn hover:bg-warn-container"><span class="material-symbols-outlined text-title-md">delete</span></button></div></header><p class="font-body text-body-md text-ink">Maintained public transit schedules and reduced bundle size by 35%.</p>';
+      list.appendChild(card);
+      saveDraft();
+    }
+
+    function addEducationCard() {
+      var list = document.getElementById('education-list');
+      var card = document.createElement('article');
+      card.className = 'bg-paper border border-outline-variant rounded-md p-lg flex flex-col gap-md';
+      card.innerHTML = '<header class="flex items-start justify-between gap-md"><div><h2 class="font-title text-title-md text-ink">Bellevue College</h2><p class="font-body text-body-sm text-ink-muted">Certificate in Web Accessibility · 2021</p></div><div class="flex items-center gap-xs"><button type="button" onclick="moveCard(this, -1)" aria-label="Move education up" class="inline-flex items-center justify-center min-w-11 min-h-11 rounded border border-outline-variant bg-paper text-ink hover:bg-desk"><span class="material-symbols-outlined text-title-md">arrow_upward</span></button><button type="button" onclick="moveCard(this, 1)" aria-label="Move education down" class="inline-flex items-center justify-center min-w-11 min-h-11 rounded border border-outline-variant bg-paper text-ink hover:bg-desk"><span class="material-symbols-outlined text-title-md">arrow_downward</span></button><button type="button" onclick="deleteCard(this, \'Bellevue College\')" aria-label="Delete education" class="inline-flex items-center justify-center min-w-11 min-h-11 rounded border border-outline-variant bg-paper text-warn hover:bg-warn-container"><span class="material-symbols-outlined text-title-md">delete</span></button></div></header>';
+      list.appendChild(card);
+      saveDraft();
+    }
+
+    function addProjectCard() {
+      var list = document.getElementById('projects-list');
+      var card = document.createElement('article');
+      card.className = 'bg-paper border border-outline-variant rounded-md p-lg flex flex-col gap-md';
+      card.innerHTML = '<header class="flex items-start justify-between gap-md"><div><h2 class="font-title text-title-md text-ink">A11y Contrast Audit CLI</h2><p class="font-body text-body-sm text-ink-muted">Node.js · Open Source</p></div><div class="flex items-center gap-xs"><button type="button" onclick="moveCard(this, -1)" aria-label="Move project up" class="inline-flex items-center justify-center min-w-11 min-h-11 rounded border border-outline-variant bg-paper text-ink hover:bg-desk"><span class="material-symbols-outlined text-title-md">arrow_upward</span></button><button type="button" onclick="moveCard(this, 1)" aria-label="Move project down" class="inline-flex items-center justify-center min-w-11 min-h-11 rounded border border-outline-variant bg-paper text-ink hover:bg-desk"><span class="material-symbols-outlined text-title-md">arrow_downward</span></button><button type="button" onclick="deleteCard(this, \'A11y Contrast Audit CLI\')" aria-label="Delete project" class="inline-flex items-center justify-center min-w-11 min-h-11 rounded border border-outline-variant bg-paper text-warn hover:bg-warn-container"><span class="material-symbols-outlined text-title-md">delete</span></button></div></header><p class="font-body text-body-md text-ink">Automated WCAG AA contrast checker for CI pipelines.</p>';
+      list.appendChild(card);
+      saveDraft();
+    }
+
+    function applyTemplate(t) {
+      var label = t.charAt(0).toUpperCase() + t.slice(1);
+      document.getElementById('template-name').textContent = label;
+      var sheet = document.getElementById('a4-sheet');
+      sheet.classList.toggle('font-serif', t === 'classic');
+      document.getElementById('preview-header').classList.toggle('text-center', t === 'classic');
+      var wrap = document.getElementById('preview-order-wrap');
+      var exp = document.getElementById('sec-exp');
+      var edu = document.getElementById('sec-edu');
+      var proj = document.getElementById('sec-proj');
+      if (t === 'fresher') {
+        wrap.appendChild(edu);
+        wrap.appendChild(proj);
+        wrap.appendChild(exp);
+      } else {
+        wrap.appendChild(exp);
+        wrap.appendChild(edu);
+        wrap.appendChild(proj);
+      }
+    }
+
+    function cycleTemplate() {
+      templateIdx = (templateIdx + 1) % templates.length;
+      applyTemplate(templates[templateIdx]);
+      saveDraft();
+    }
+
+    (function () {
+      try {
+        var raw = localStorage.getItem('draftpaper_resume');
+        if (!raw) return;
+        var d = JSON.parse(raw);
+        if (d.name) document.getElementById('input-name').value = d.name;
+        if (d.email) document.getElementById('input-email').value = d.email;
+        if (d.phone) document.getElementById('input-phone').value = d.phone;
+        if (d.location) document.getElementById('input-location').value = d.location;
+        if (d.summary) document.getElementById('input-summary').value = d.summary;
+        if (d.skills) document.getElementById('input-skills').value = d.skills;
+        if (d.template && templates.indexOf(d.template) !== -1) {
+          templateIdx = templates.indexOf(d.template);
+          applyTemplate(d.template);
+        }
+        syncPreview();
+      } catch (e) {}
+    })();
+  </script>
+
+
+</body></html>

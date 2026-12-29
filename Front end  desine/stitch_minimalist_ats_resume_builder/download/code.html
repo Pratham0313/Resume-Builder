@@ -1,0 +1,271 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Download — DraftPaper</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ink': '#1B2430',
+        'ink-muted': '#565F6D',
+        'desk': '#E9EDF2',
+        'desk-hover': '#DCE2EA',
+        'paper': '#FFFFFF',
+        'pen': '#2447B3',
+        'on-pen': '#FFFFFF',
+        'pen-container': '#EFEFFF',
+        'on-pen-container': '#001551',
+        'ok': '#1E7A4C',
+        'on-ok': '#FFFFFF',
+        'ok-container': '#EBF7F0',
+        'on-ok-container': '#00391F',
+        'warn': '#A8432A',
+        'on-warn': '#FFFFFF',
+        'warn-container': '#FFEDE9',
+        'on-warn-container': '#621100',
+        'outline': '#8891A0',
+        'outline-variant': '#D0D7E2',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Source Sans 3"', 'sans-serif'],
+        'headline': ['"Source Sans 3"', 'sans-serif'],
+        'title': ['"Source Sans 3"', 'sans-serif'],
+        'body': ['"Source Sans 3"', 'sans-serif'],
+        'label': ['"Source Sans 3"', 'sans-serif'],
+        'resume': ['"Source Sans 3"', 'sans-serif'],
+        'serif': ['"Source Serif 4"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['13px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'resume-name': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'serif-name': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'resume-heading': ['13px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'resume-body': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'serif-body': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'resume-meta': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-desk text-ink font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Quiet App Header -->
+  <header class="bg-paper border-b border-outline-variant sticky top-0 z-20">
+    <div class="max-w-6xl mx-auto px-lg md:px-xl min-h-14 py-xs flex flex-wrap items-center justify-between gap-sm md:gap-lg">
+      <a href="#home" class="inline-flex items-center gap-sm min-h-11 text-ink font-headline text-title-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-pen rounded">
+        <span class="material-symbols-outlined text-pen" aria-hidden="true">description</span>
+        <span data-design-text-token="title-md">DraftPaper</span>
+      </a>
+      <nav aria-label="Primary" class="flex flex-wrap items-center gap-xs md:gap-md">
+        <a href="../home/Home.html" class="inline-flex items-center min-h-11 px-sm md:px-md rounded font-label text-label-md text-ink-muted hover:text-ink hover:bg-desk focus-visible:outline focus-visible:outline-2 focus-visible:outline-pen">
+          <span data-design-text-token="label-md">Home</span>
+        </a>
+        <a href="../templates/Templates.html" class="inline-flex items-center min-h-11 px-sm md:px-md rounded font-label text-label-md text-ink-muted hover:text-ink hover:bg-desk focus-visible:outline focus-visible:outline-2 focus-visible:outline-pen">
+          <span data-design-text-token="label-md">Templates</span>
+        </a>
+        <a href="../editor-laptop/EditorLaptop.html" class="inline-flex items-center min-h-11 px-sm md:px-md rounded font-label text-label-md text-ink-muted hover:text-ink hover:bg-desk focus-visible:outline focus-visible:outline-2 focus-visible:outline-pen">
+          <span data-design-text-token="label-md">Editor</span>
+        </a>
+        <a href="../download/Download.html" aria-current="page" class="inline-flex items-center min-h-11 px-sm md:px-md rounded font-label text-label-md text-pen bg-pen-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-pen">
+          <span data-design-text-token="label-md">Download</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-lg md:px-xl py-2xl grid grid-cols-1 lg:grid-cols-12 gap-2xl items-start">
+
+    <!-- Left Column: Pre-download Checklist & Save as PDF -->
+    <section class="lg:col-span-5 bg-paper border border-outline-variant rounded-md p-xl flex flex-col gap-xl">
+      <div class="flex flex-col gap-xs">
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-ink">Ready to download</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-ink-muted">
+          Free A4 PDF with real selectable text—no account required and no watermarks.
+        </p>
+      </div>
+
+      <!-- ATS & Completeness Checklist -->
+      <div class="flex flex-col gap-sm">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-ink">Pre-download checklist</h2>
+        <ul class="flex flex-col gap-sm">
+          <li id="check-contact" class="flex items-start gap-sm p-md rounded bg-ok-container text-on-ok-container">
+            <span class="material-symbols-outlined text-ok text-title-md shrink-0" aria-hidden="true">check_circle</span>
+            <div>
+              <p data-design-text-token="label-md" class="font-label text-label-md">Contact details complete</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm">Name, email, phone, and city are filled in.</p>
+            </div>
+          </li>
+          <li class="flex items-start gap-sm p-md rounded bg-ok-container text-on-ok-container">
+            <span class="material-symbols-outlined text-ok text-title-md shrink-0" aria-hidden="true">check_circle</span>
+            <div>
+              <p data-design-text-token="label-md" class="font-label text-label-md">Single-column ATS layout</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm">Standard headings with selectable text and no skill bars.</p>
+            </div>
+          </li>
+          <li class="flex items-start gap-sm p-md rounded bg-ok-container text-on-ok-container">
+            <span class="material-symbols-outlined text-ok text-title-md shrink-0" aria-hidden="true">check_circle</span>
+            <div>
+              <p data-design-text-token="label-md" class="font-label text-label-md">Fits cleanly on 1 A4 page</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm">Margins and line spacing checked for readability.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex flex-col gap-md">
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="preparePdf()" class="w-full inline-flex items-center justify-center gap-sm min-h-11 px-xl py-md rounded bg-pen text-on-pen font-label text-label-lg hover:bg-on-pen-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pen">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">picture_as_pdf</span>
+          <span data-design-text-token="label-lg">Save as PDF</span>
+        </button>
+
+        <div id="pdf-status" hidden role="status" class="flex items-center gap-sm p-md rounded bg-ok-container text-ok">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+          <span id="pdf-status-text" data-design-text-token="body-sm" class="font-body text-body-sm">PDF prepared: Priya_Nair_Resume.pdf (1 page, A4).</span>
+        </div>
+
+        <a href="../editor-laptop/EditorLaptop.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center gap-sm min-h-11 px-xl py-md rounded bg-paper border border-outline-variant text-ink font-label text-label-lg hover:bg-desk focus-visible:outline focus-visible:outline-2 focus-visible:outline-pen">
+          <span data-design-text-token="label-lg">Back to Editor</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Right Column: Final A4 Paper Preview -->
+    <aside aria-label="Final A4 resume preview" class="lg:col-span-7 flex flex-col gap-sm">
+      <div class="flex items-center justify-between">
+        <span id="dl-template-label" data-design-text-token="label-sm" class="font-label text-label-sm text-ink-muted">Final A4 preview · Modern template</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-ok">1 of 1 page</span>
+      </div>
+
+      <article id="dl-a4-sheet" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-paper rounded-sm p-2xl border border-outline-variant shadow-lg flex flex-col gap-lg">
+        <header id="dl-header" class="border-b-2 border-ink pb-md">
+          <h2 id="dl-name" data-design-text-token="resume-name" class="font-resume text-resume-name text-ink">Priya Nair</h2>
+          <p id="dl-contact" data-design-text-token="resume-meta" class="font-resume text-resume-meta text-ink-muted">Seattle, WA · priya.nair@gmail.com · (206) 555-0194</p>
+        </header>
+
+        <section class="flex flex-col gap-xs">
+          <h3 data-design-text-token="resume-heading" class="font-resume text-resume-heading uppercase text-pen">Summary</h3>
+          <p id="dl-summary" data-design-text-token="resume-body" class="font-resume text-resume-body text-ink">Product-minded software engineer with 4 years of experience building accessible web applications and reliable backend services.</p>
+        </section>
+
+        <div id="dl-sections" class="flex flex-col gap-lg">
+          <section class="flex flex-col gap-xs">
+            <h3 data-design-text-token="resume-heading" class="font-resume text-resume-heading uppercase text-pen">Experience</h3>
+            <div>
+              <div class="flex items-baseline justify-between gap-sm">
+                <p data-design-text-token="label-md" class="font-resume text-label-md text-ink">Software Engineer · Northwind Health</p>
+                <span data-design-text-token="resume-meta" class="font-resume text-resume-meta text-ink-muted">2022 – Present</span>
+              </div>
+              <p data-design-text-token="resume-body" class="font-resume text-resume-body text-ink mt-xs">Built accessible patient intake forms in TypeScript, cutting completion time by 28%.</p>
+            </div>
+          </section>
+
+          <section class="flex flex-col gap-xs">
+            <h3 data-design-text-token="resume-heading" class="font-resume text-resume-heading uppercase text-pen">Education</h3>
+            <div class="flex items-baseline justify-between gap-sm">
+              <p data-design-text-token="resume-body" class="font-resume text-resume-body text-ink">B.S. in Computer Science · University of Washington</p>
+              <span data-design-text-token="resume-meta" class="font-resume text-resume-meta text-ink-muted">2018 – 2022</span>
+            </div>
+          </section>
+
+          <section class="flex flex-col gap-xs">
+            <h3 data-design-text-token="resume-heading" class="font-resume text-resume-heading uppercase text-pen">Projects</h3>
+            <div>
+              <p data-design-text-token="label-md" class="font-resume text-label-md text-ink">PlainForm Validator</p>
+              <p data-design-text-token="resume-body" class="font-resume text-resume-body text-ink">Zero-dependency ARIA error-linking utility with 1.4k weekly downloads.</p>
+            </div>
+          </section>
+        </div>
+
+        <section class="flex flex-col gap-xs">
+          <h3 data-design-text-token="resume-heading" class="font-resume text-resume-heading uppercase text-pen">Skills</h3>
+          <p id="dl-skills" data-design-text-token="resume-body" class="font-resume text-resume-body text-ink">TypeScript, React, HTML/CSS, Accessibility (WCAG AA), Node.js, PostgreSQL</p>
+        </section>
+      </article>
+    </aside>
+
+  </main>
+
+  <script>
+    var savedData = null;
+    (function () {
+      try {
+        var raw = localStorage.getItem('draftpaper_resume');
+        if (!raw) return;
+        savedData = JSON.parse(raw);
+        if (!savedData) return;
+        if (savedData.name) document.getElementById('dl-name').textContent = savedData.name;
+        var contact = [savedData.location, savedData.email, savedData.phone].filter(Boolean).join(' · ');
+        if (contact) document.getElementById('dl-contact').textContent = contact;
+        if (savedData.summary) document.getElementById('dl-summary').textContent = savedData.summary;
+        if (savedData.skills) document.getElementById('dl-skills').textContent = savedData.skills;
+        var tmpl = (savedData.template || 'modern');
+        var label = tmpl.charAt(0).toUpperCase() + tmpl.slice(1);
+        document.getElementById('dl-template-label').textContent = 'Final A4 preview · ' + label + ' template';
+        var sheet = document.getElementById('dl-a4-sheet');
+        sheet.classList.toggle('font-serif', tmpl === 'classic');
+        document.getElementById('dl-header').classList.toggle('text-center', tmpl === 'classic');
+      } catch (e) {}
+    })();
+
+    function preparePdf() {
+      var name = (savedData && savedData.name) ? savedData.name : 'Priya Nair';
+      var safeName = name.trim().replace(/\s+/g, '_') || 'Resume';
+      document.getElementById('pdf-status-text').textContent = 'PDF prepared: ' + safeName + '_Resume.pdf (1 page, A4, selectable text).';
+      document.getElementById('pdf-status').hidden = false;
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,91 @@
+/* Print Stylesheet for Free Selectable-Text A4 PDF via window.print() */
+@page {
+  size: A4;
+  margin: 0;
+}
+
+@media print {
+  html,
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #1b2430 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    overflow: visible !important;
+  }
+
+  /* Hide all app UI chrome */
+  #app,
+  #toast-root,
+  #modal-root,
+  .skip-link,
+  .page-break-line {
+    display: none !important;
+  }
+
+  /* Print ONLY the clean resume container */
+  #print-root {
+    display: block !important;
+    width: 210mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+  }
+
+  #print-root .resume-sheet {
+    width: 210mm !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+  }
+
+  /* Keep exact visual polish for all 3 distinct layouts */
+  #print-root .resume-sheet--classic {
+    padding: 13mm 14mm !important;
+  }
+  #print-root .resume-sheet--classic.resume-sheet--compact {
+    padding: 10mm 12mm !important;
+  }
+
+  #print-root .resume-sheet--modern .m-grid {
+    min-height: 297mm !important;
+    grid-template-columns: 52mm minmax(0, 1fr) !important;
+  }
+  #print-root .resume-sheet--modern.resume-sheet--compact .m-grid {
+    grid-template-columns: 49mm minmax(0, 1fr) !important;
+  }
+
+  #print-root .resume-sheet--fresher .f-banner {
+    padding: 10mm 13mm !important;
+  }
+  #print-root .resume-sheet--fresher .f-content {
+    padding: 8mm 13mm 10mm !important;
+  }
+
+  #print-root .r-heading {
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+
+  #print-root .r-entry,
+  #print-root .r-project-card,
+  #print-root .r-bullets li,
+  #print-root .r-extras-list li,
+  #print-root .f-banner,
+  #print-root .r-header {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  #print-root .r-empty-placeholder {
+    display: none !important;
+  }
+
+  #print-root a {
+    text-decoration: none !important;
+  }
+}

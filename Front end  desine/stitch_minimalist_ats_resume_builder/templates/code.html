@@ -1,0 +1,327 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Templates — DraftPaper</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ink': '#1B2430',
+        'ink-muted': '#565F6D',
+        'desk': '#E9EDF2',
+        'desk-hover': '#DCE2EA',
+        'paper': '#FFFFFF',
+        'pen': '#2447B3',
+        'on-pen': '#FFFFFF',
+        'pen-container': '#EFEFFF',
+        'on-pen-container': '#001551',
+        'ok': '#1E7A4C',
+        'on-ok': '#FFFFFF',
+        'ok-container': '#EBF7F0',
+        'on-ok-container': '#00391F',
+        'warn': '#A8432A',
+        'on-warn': '#FFFFFF',
+        'warn-container': '#FFEDE9',
+        'on-warn-container': '#621100',
+        'outline': '#8891A0',
+        'outline-variant': '#D0D7E2',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Source Sans 3"', 'sans-serif'],
+        'headline': ['"Source Sans 3"', 'sans-serif'],
+        'title': ['"Source Sans 3"', 'sans-serif'],
+        'body': ['"Source Sans 3"', 'sans-serif'],
+        'label': ['"Source Sans 3"', 'sans-serif'],
+        'resume': ['"Source Sans 3"', 'sans-serif'],
+        'serif': ['"Source Serif 4"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['13px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'resume-name': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'serif-name': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'resume-heading': ['13px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'resume-body': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'serif-body': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'resume-meta': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-desk text-ink font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Quiet App Header -->
+  <header class="bg-paper border-b border-outline-variant sticky top-0 z-20">
+    <div class="max-w-6xl mx-auto px-lg md:px-xl min-h-14 py-xs flex flex-wrap items-center justify-between gap-sm md:gap-lg">
+      <a href="#home" class="inline-flex items-center gap-sm min-h-11 text-ink font-headline text-title-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-pen rounded">
+        <span class="material-symbols-outlined text-pen" aria-hidden="true">description</span>
+        <span data-design-text-token="title-md">DraftPaper</span>
+      </a>
+      <nav aria-label="Primary" class="flex flex-wrap items-center gap-xs md:gap-md">
+        <a href="../home/Home.html" class="inline-flex items-center min-h-11 px-sm md:px-md rounded font-label text-label-md text-ink-muted hover:text-ink hover:bg-desk focus-visible:outline focus-visible:outline-2 focus-visible:outline-pen">
+          <span data-design-text-token="label-md">Home</span>
+        </a>
+        <a href="../templates/Templates.html" aria-current="page" class="inline-flex items-center min-h-11 px-sm md:px-md rounded font-label text-label-md text-pen bg-pen-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-pen">
+          <span data-design-text-token="label-md">Templates</span>
+        </a>
+        <a href="../editor-laptop/EditorLaptop.html" class="inline-flex items-center min-h-11 px-sm md:px-md rounded font-label text-label-md text-ink-muted hover:text-ink hover:bg-desk focus-visible:outline focus-visible:outline-2 focus-visible:outline-pen">
+          <span data-design-text-token="label-md">Editor</span>
+        </a>
+        <a href="../download/Download.html" class="inline-flex items-center min-h-11 px-sm md:px-md rounded font-label text-label-md text-ink-muted hover:text-ink hover:bg-desk focus-visible:outline focus-visible:outline-2 focus-visible:outline-pen">
+          <span data-design-text-token="label-md">Download</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-lg md:px-xl py-2xl flex flex-col gap-xl">
+
+    <div class="flex flex-col gap-xs">
+      <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-ink">Choose a template</h1>
+      <p data-design-text-token="body-md" class="font-body text-body-md text-ink-muted max-w-prose">
+        All three layouts use a single column, real selectable text, and standard section headings so applicant tracking systems parse every line accurately.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-xl items-stretch">
+
+      <!-- Classic -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-template="classic" class="bg-paper border border-outline-variant rounded-md p-lg flex flex-col justify-between gap-lg h-full">
+        <div class="flex flex-col gap-md">
+          <header class="flex items-start justify-between gap-sm">
+            <div>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-ink">Classic</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-ink-muted">Source Serif 4 · 10.5pt body</p>
+            </div>
+            <span class="template-badge hidden inline-flex items-center gap-xs px-sm py-xs rounded-full bg-pen-container text-pen font-label text-label-sm">
+              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">check</span>
+              <span>Selected</span>
+            </span>
+          </header>
+
+          <!-- Live Paper Miniature -->
+          <div class="bg-desk rounded p-md border border-outline-variant">
+            <div class="bg-paper p-lg rounded-sm border border-outline-variant shadow-sm flex flex-col gap-sm">
+              <div class="text-center border-b border-outline-variant pb-sm">
+                <p data-design-text-token="serif-name" class="font-serif text-serif-name text-ink">Priya Nair</p>
+                <p data-design-text-token="resume-meta" class="font-resume text-resume-meta text-ink-muted">Seattle, WA · priya.nair@gmail.com</p>
+              </div>
+              <div>
+                <p data-design-text-token="resume-heading" class="font-serif text-resume-heading uppercase text-ink">Summary</p>
+                <p data-design-text-token="serif-body" class="font-serif text-serif-body text-ink text-balance">Software engineer focused on accessible web products and reliable APIs.</p>
+              </div>
+              <div>
+                <p data-design-text-token="resume-heading" class="font-serif text-resume-heading uppercase text-ink">Experience</p>
+                <p data-design-text-token="label-md" class="font-serif text-label-md text-ink">Northwind Health · Software Engineer</p>
+                <p data-design-text-token="serif-body" class="font-serif text-serif-body text-ink">Reduced intake form drop-off by 28%.</p>
+              </div>
+              <div>
+                <p data-design-text-token="resume-heading" class="font-serif text-resume-heading uppercase text-ink">Education</p>
+                <p data-design-text-token="serif-body" class="font-serif text-serif-body text-ink">B.S. Computer Science, UW</p>
+              </div>
+            </div>
+          </div>
+
+          <p data-design-text-token="body-md" class="font-body text-body-md text-ink text-balance">
+            Centered header with serif typography. Ideal for finance, legal, education, and corporate roles.
+          </p>
+        </div>
+
+        <footer>
+          <a href="../editor-laptop/EditorLaptop.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" onclick="selectTemplate(&#39;classic&#39;, false)" class="template-btn w-full inline-flex items-center justify-center gap-sm min-h-11 px-xl py-md rounded bg-paper border border-outline-variant text-ink font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-desk focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pen">
+            <span data-design-text-token="label-lg">Use Classic</span>
+          </a>
+        </footer>
+      </article>
+
+      <!-- Modern (Selected by default) -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-template="modern" class="bg-paper border-2 border-pen rounded-md p-lg flex flex-col justify-between gap-lg h-full">
+        <div class="flex flex-col gap-md">
+          <header class="flex items-start justify-between gap-sm">
+            <div>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-ink">Modern</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-ink-muted">Source Sans 3 · 10.5pt body</p>
+            </div>
+            <span class="template-badge inline-flex items-center gap-xs px-sm py-xs rounded-full bg-pen-container text-pen font-label text-label-sm">
+              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">check</span>
+              <span>Selected</span>
+            </span>
+          </header>
+
+          <!-- Live Paper Miniature -->
+          <div class="bg-desk rounded p-md border border-outline-variant">
+            <div class="bg-paper p-lg rounded-sm border border-outline-variant shadow-sm flex flex-col gap-sm">
+              <div class="border-b-2 border-ink pb-sm">
+                <p data-design-text-token="resume-name" class="font-resume text-resume-name text-ink">Priya Nair</p>
+                <p data-design-text-token="resume-meta" class="font-resume text-resume-meta text-ink-muted">Seattle, WA · priya.nair@gmail.com</p>
+              </div>
+              <div>
+                <p data-design-text-token="resume-heading" class="font-resume text-resume-heading uppercase text-pen">Summary</p>
+                <p data-design-text-token="resume-body" class="font-resume text-resume-body text-ink text-balance">Software engineer focused on accessible web products and reliable APIs.</p>
+              </div>
+              <div>
+                <p data-design-text-token="resume-heading" class="font-resume text-resume-heading uppercase text-pen">Experience</p>
+                <p data-design-text-token="label-md" class="font-resume text-label-md text-ink">Northwind Health · Software Engineer</p>
+                <p data-design-text-token="resume-body" class="font-resume text-resume-body text-ink">Reduced intake form drop-off by 28%.</p>
+              </div>
+              <div>
+                <p data-design-text-token="resume-heading" class="font-resume text-resume-heading uppercase text-pen">Education</p>
+                <p data-design-text-token="resume-body" class="font-resume text-resume-body text-ink">B.S. Computer Science, UW</p>
+              </div>
+            </div>
+          </div>
+
+          <p data-design-text-token="body-md" class="font-body text-body-md text-ink text-balance">
+            Left-aligned header with crisp section dividers. Built for tech, product, design, and operations.
+          </p>
+        </div>
+
+        <footer>
+          <a href="../editor-laptop/EditorLaptop.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" onclick="selectTemplate(&#39;modern&#39;, false)" class="template-btn w-full inline-flex items-center justify-center gap-sm min-h-11 px-xl py-md rounded bg-pen text-on-pen font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-on-pen-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pen">
+            <span data-design-text-token="label-lg">Selected · Open Editor</span>
+          </a>
+        </footer>
+      </article>
+
+      <!-- Fresher -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-template="fresher" class="bg-paper border border-outline-variant rounded-md p-lg flex flex-col justify-between gap-lg h-full">
+        <div class="flex flex-col gap-md">
+          <header class="flex items-start justify-between gap-sm">
+            <div>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-ink">Fresher</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-ink-muted">Source Sans 3 · Education first</p>
+            </div>
+            <span class="template-badge hidden inline-flex items-center gap-xs px-sm py-xs rounded-full bg-pen-container text-pen font-label text-label-sm">
+              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">check</span>
+              <span>Selected</span>
+            </span>
+          </header>
+
+          <!-- Live Paper Miniature -->
+          <div class="bg-desk rounded p-md border border-outline-variant">
+            <div class="bg-paper p-lg rounded-sm border border-outline-variant shadow-sm flex flex-col gap-sm">
+              <div class="border-b border-outline-variant pb-sm">
+                <p data-design-text-token="resume-name" class="font-resume text-resume-name text-ink">Arjun Mehta</p>
+                <p data-design-text-token="resume-meta" class="font-resume text-resume-meta text-ink-muted">Austin, TX · arjun.mehta@utexas.edu</p>
+              </div>
+              <div>
+                <p data-design-text-token="resume-heading" class="font-resume text-resume-heading uppercase text-ink">Education</p>
+                <p data-design-text-token="label-md" class="font-resume text-label-md text-ink">UT Austin · B.S. Data Science (2025)</p>
+              </div>
+              <div>
+                <p data-design-text-token="resume-heading" class="font-resume text-resume-heading uppercase text-ink">Projects</p>
+                <p data-design-text-token="resume-body" class="font-resume text-resume-body text-ink">Transit Delay Predictor · Python, SQL</p>
+              </div>
+              <div>
+                <p data-design-text-token="resume-heading" class="font-resume text-resume-heading uppercase text-ink">Skills</p>
+                <p data-design-text-token="resume-body" class="font-resume text-resume-body text-ink">Python, SQL, Pandas, Tableau</p>
+              </div>
+            </div>
+          </div>
+
+          <p data-design-text-token="body-md" class="font-body text-body-md text-ink text-balance">
+            Highlights education, academic projects, and skills before work experience for graduates.
+          </p>
+        </div>
+
+        <footer>
+          <a href="../editor-laptop/EditorLaptop.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" onclick="selectTemplate(&#39;fresher&#39;, false)" class="template-btn w-full inline-flex items-center justify-center gap-sm min-h-11 px-xl py-md rounded bg-paper border border-outline-variant text-ink font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-desk focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pen">
+            <span data-design-text-token="label-lg">Use Fresher</span>
+          </a>
+        </footer>
+      </article>
+
+    </div>
+  </main>
+
+  <script>
+    function selectTemplate(name) {
+      try {
+        var raw = localStorage.getItem('draftpaper_resume');
+        var data = raw ? JSON.parse(raw) : {};
+        data.template = name;
+        localStorage.setItem('draftpaper_resume', JSON.stringify(data));
+      } catch (e) {}
+      document.querySelectorAll('article[data-template]').forEach(function (card) {
+        var isMatch = card.getAttribute('data-template') === name;
+        card.classList.toggle('border-2', isMatch);
+        card.classList.toggle('border-pen', isMatch);
+        card.classList.toggle('border', !isMatch);
+        card.classList.toggle('border-outline-variant', !isMatch);
+        var badge = card.querySelector('.template-badge');
+        if (badge) badge.classList.toggle('hidden', !isMatch);
+        var btn = card.querySelector('.template-btn');
+        if (btn) {
+          var cardName = card.getAttribute('data-template');
+          var cardLabel = cardName.charAt(0).toUpperCase() + cardName.slice(1);
+          btn.querySelector('span').textContent = isMatch ? 'Selected · Open Editor' : 'Use ' + cardLabel;
+          btn.className = isMatch
+            ? 'template-btn w-full inline-flex items-center justify-center gap-sm min-h-11 px-xl py-md rounded bg-pen text-on-pen font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-on-pen-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pen'
+            : 'template-btn w-full inline-flex items-center justify-center gap-sm min-h-11 px-xl py-md rounded bg-paper border border-outline-variant text-ink font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-desk focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pen';
+        }
+      });
+    }
+
+    (function () {
+      try {
+        var raw = localStorage.getItem('draftpaper_resume');
+        if (raw) {
+          var data = JSON.parse(raw);
+          if (data && data.template) selectTemplate(data.template, false);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+
+</body></html>

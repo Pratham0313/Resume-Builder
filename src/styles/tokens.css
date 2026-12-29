@@ -1,0 +1,69 @@
+/* DraftPaper Design Tokens — matched directly to uploaded design files */
+:root {
+  /* Color Palette */
+  --ink: #1b2430;
+  --ink-muted: #565f6d;
+  --desk: #e9edf2;
+  --desk-hover: #dce2ea;
+  --paper: #ffffff;
+  --pen: #2447b3;
+  --pen-dark: #001551;
+  --on-pen: #ffffff;
+  --pen-container: #efefff;
+  --on-pen-container: #001551;
+
+  --ok: #1e7a4c;
+  --on-ok: #ffffff;
+  --ok-container: #ebf7f0;
+  --on-ok-container: #00391f;
+
+  --warn: #a8432a;
+  --on-warn: #ffffff;
+  --warn-container: #ffede9;
+  --on-warn-container: #621100;
+
+  --caution: #8a5a00;
+  --caution-container: #fff6e0;
+  --on-caution-container: #4a3000;
+
+  --outline: #8891a0;
+  --outline-variant: #d0d7e2;
+
+  /* Active resume accent (user customizable) */
+  --resume-accent: #2447b3;
+
+  /* Typography */
+  --font-sans: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+
+  /* Radii */
+  --radius-sm: 4px;
+  --radius: 8px;
+  --radius-md: 12px;
+  --radius-full: 9999px;
+
+  /* Spacing */
+  --sp-xs: 4px;
+  --sp-sm: 8px;
+  --sp-md: 12px;
+  --sp-lg: 16px;
+  --sp-xl: 24px;
+  --sp-2xl: 32px;
+  --sp-3xl: 48px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(27, 36, 48, 0.06);
+  --shadow-paper: 0 10px 30px rgba(27, 36, 48, 0.09), 0 1px 4px rgba(27, 36, 48, 0.06);
+  --shadow-modal: 0 24px 60px rgba(27, 36, 48, 0.22);
+
+  /* Motion */
+  --dur-fast: 120ms;
+  --dur-enter: 200ms;
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Layout */
+  --max-w: 1152px;
+  --max-w-editor: 1380px;
+  --header-h: 58px;
+}
+

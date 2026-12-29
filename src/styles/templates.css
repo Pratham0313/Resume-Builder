@@ -1,0 +1,515 @@
+/* Shared Resume Sheet Styles — 3 DRAMATICALLY DISTINCT Layouts (Screen & Print) */
+/* Logical A4 width: 794px (210mm @ 96dpi) */
+
+.resume-sheet {
+  background: #ffffff;
+  color: #1b2430;
+  width: 100%;
+  min-height: 1123px; /* 297mm @ 96dpi */
+  font-family: var(--font-sans);
+  font-size: calc(13.8px * var(--resume-font-scale, 1));
+  line-height: 1.44;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.resume-sheet--compact {
+  font-size: calc(12.6px * var(--resume-font-scale, 1));
+  line-height: 1.35;
+}
+.resume-sheet--spacious {
+  font-size: calc(14.5px * var(--resume-font-scale, 1));
+  line-height: 1.52;
+}
+
+.resume-sheet--embedded {
+  min-height: 0;
+  font-size: 10.5px;
+  line-height: 1.36;
+}
+.resume-sheet--embedded a {
+  pointer-events: none;
+}
+
+/* Shared Elements */
+.r-name {
+  margin: 0;
+  font-size: calc(27px * var(--resume-font-scale, 1));
+  line-height: 1.14;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+.resume-sheet--compact .r-name { font-size: calc(24px * var(--resume-font-scale, 1)); }
+.resume-sheet--embedded .r-name { font-size: 20px; }
+
+.r-contact {
+  margin: 5px 0 0;
+  font-size: calc(12.6px * var(--resume-font-scale, 1));
+  line-height: 1.42;
+  color: #4f5866;
+  overflow-wrap: anywhere;
+}
+.r-links {
+  margin: 4px 0 0;
+  font-size: calc(12.2px * var(--resume-font-scale, 1));
+  color: var(--resume-accent, #2447b3);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 8px;
+}
+.r-links a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.r-photo {
+  width: 72px;
+  height: 72px;
+  border-radius: 6px;
+  object-fit: cover;
+  border: 1px solid #d0d7e2;
+  flex-shrink: 0;
+}
+.r-photo--initials {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #e9edf2;
+  color: #3f4856;
+  font-weight: 700;
+  font-size: 20px;
+  font-family: var(--font-sans);
+}
+
+.r-body {
+  display: flex;
+  flex-direction: column;
+  gap: calc(16px * var(--resume-gap-scale, 1));
+}
+.resume-sheet--compact .r-body { gap: calc(11px * var(--resume-gap-scale, 1)); }
+.resume-sheet--spacious .r-body { gap: calc(21px * var(--resume-gap-scale, 1)); }
+.resume-sheet--embedded .r-body { gap: 11px; }
+
+.r-section {
+  display: flex;
+  flex-direction: column;
+  gap: calc(6px * var(--resume-gap-scale, 1));
+}
+.r-heading {
+  margin: 0;
+  font-size: calc(11.6px * var(--resume-font-scale, 1));
+  line-height: 1.3;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--resume-accent, #2447b3);
+  break-after: avoid;
+  page-break-after: avoid;
+}
+.r-text {
+  margin: 0;
+  color: #1b2430;
+}
+
+.r-entries {
+  display: flex;
+  flex-direction: column;
+  gap: calc(10px * var(--resume-gap-scale, 1));
+}
+.resume-sheet--compact .r-entries { gap: calc(7px * var(--resume-gap-scale, 1)); }
+
+.r-entry {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.r-entry__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.r-entry__title {
+  font-weight: 700;
+  color: #1b2430;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.r-entry__org {
+  font-weight: 500;
+  color: #3c4656;
+}
+.r-entry__date {
+  font-size: calc(12px * var(--resume-font-scale, 1));
+  color: #565f6d;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.r-entry__sub {
+  font-size: calc(12.4px * var(--resume-font-scale, 1));
+  color: #565f6d;
+  margin-top: 1px;
+}
+.r-entry__link {
+  color: var(--resume-accent, #2447b3);
+  text-decoration: none;
+  font-size: calc(11.6px * var(--resume-font-scale, 1));
+}
+
+.r-bullets,
+.r-extras-list {
+  margin: 4px 0 0;
+  padding-left: 17px;
+  display: flex;
+  flex-direction: column;
+  gap: calc(2.5px * var(--resume-gap-scale, 1));
+}
+.r-bullets li,
+.r-extras-list li {
+  color: #1b2430;
+  break-inside: avoid;
+}
+.r-extras-list {
+  margin-top: 0;
+}
+
+.r-tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.r-tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: calc(11.6px * var(--resume-font-scale, 1));
+  font-weight: 600;
+  background: #edf1f8;
+  color: #1b2430;
+  border: 1px solid #d7dfec;
+}
+.r-tag--subtle {
+  background: #f6f7f9;
+  font-weight: 500;
+  color: #3c4656;
+}
+
+.r-empty-placeholder {
+  padding: 20px;
+  border: 1px dashed #d0d7e2;
+  border-radius: 6px;
+  color: #565f6d;
+  text-align: center;
+  font-size: 13px;
+}
+
+/* ========================================================
+   LAYOUT 1: CLASSIC — Executive Serif, Centered Double-Rule
+   ======================================================== */
+.resume-sheet--classic {
+  font-family: var(--font-serif);
+  padding: 46px 50px;
+}
+.resume-sheet--classic.resume-sheet--compact { padding: 32px 38px; }
+.resume-sheet--classic.resume-sheet--spacious { padding: 54px 56px; }
+.resume-sheet--classic.resume-sheet--embedded { padding: 26px 28px; }
+
+.resume-sheet--classic .r-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+  border-bottom: 3px double #1b2430;
+}
+.resume-sheet--classic.resume-sheet--compact .r-header {
+  padding-bottom: 10px;
+  margin-bottom: 13px;
+}
+.resume-sheet--classic .r-links {
+  justify-content: center;
+  color: #364050;
+}
+.resume-sheet--classic .r-heading {
+  color: #1b2430;
+  border-bottom: 1px solid #9aa4b4;
+  padding-bottom: 2px;
+  letter-spacing: 0.1em;
+}
+.resume-sheet--classic .r-entry__date {
+  font-style: italic;
+}
+
+/* ========================================================
+   LAYOUT 2: MODERN — True 2-Column Split Sidebar Layout
+   ======================================================== */
+.resume-sheet--modern {
+  font-family: var(--font-sans);
+  padding: 0;
+  display: flex;
+}
+.resume-sheet--modern .m-grid {
+  display: grid;
+  grid-template-columns: 196px minmax(0, 1fr);
+  width: 100%;
+  min-height: 1123px;
+}
+.resume-sheet--modern.resume-sheet--compact .m-grid {
+  grid-template-columns: 184px minmax(0, 1fr);
+}
+.resume-sheet--modern.resume-sheet--embedded .m-grid {
+  grid-template-columns: 130px minmax(0, 1fr);
+  min-height: 0;
+}
+
+.resume-sheet--modern .m-sidebar {
+  background: #f3f5fa;
+  border-right: 1px solid #dce2ed;
+  border-top: 5px solid var(--resume-accent, #2447b3);
+  padding: 20px 15px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: calc(12px * var(--resume-gap-scale, 1));
+}
+.resume-sheet--modern.resume-sheet--compact .m-sidebar {
+  padding: 16px 13px 14px;
+  gap: calc(9px * var(--resume-gap-scale, 1));
+}
+.resume-sheet--modern.resume-sheet--spacious .m-sidebar {
+  padding: 26px 17px 22px;
+  gap: calc(15px * var(--resume-gap-scale, 1));
+}
+.resume-sheet--modern.resume-sheet--embedded .m-sidebar {
+  padding: 12px 10px;
+  gap: 8px;
+}
+
+.resume-sheet--modern .m-photo-wrap {
+  display: flex;
+  justify-content: center;
+}
+.resume-sheet--modern .m-photo {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 8px rgba(27, 36, 48, 0.12);
+}
+
+.resume-sheet--modern .m-contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.resume-sheet--modern .m-contact-item {
+  font-size: calc(11.3px * var(--resume-font-scale, 1));
+  color: #3a4454;
+  line-height: 1.32;
+  overflow-wrap: anywhere;
+}
+.resume-sheet--modern .m-contact-item a {
+  color: var(--resume-accent, #2447b3);
+  text-decoration: none;
+  font-weight: 600;
+}
+.resume-sheet--modern .r-entry--compact {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.resume-sheet--modern .m-sidebar .r-tag-list {
+  gap: 3px;
+}
+.resume-sheet--modern .m-sidebar .r-tag {
+  background: #ffffff;
+  border-color: #d6deec;
+  font-size: calc(10.6px * var(--resume-font-scale, 1));
+  padding: 1.5px 6px;
+}
+
+.resume-sheet--modern .m-main {
+  padding: 22px 26px 20px 22px;
+  min-width: 0;
+}
+.resume-sheet--modern.resume-sheet--compact .m-main {
+  padding: 16px 20px 14px 18px;
+}
+.resume-sheet--modern.resume-sheet--spacious .m-main {
+  padding: 28px 30px 26px 26px;
+}
+.resume-sheet--modern.resume-sheet--embedded .m-main {
+  padding: 14px 14px 14px 12px;
+}
+
+.resume-sheet--modern .m-header {
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+  border-bottom: 2px solid var(--resume-accent, #2447b3);
+}
+.resume-sheet--modern.resume-sheet--compact .m-header {
+  padding-bottom: 6px;
+  margin-bottom: 9px;
+}
+.resume-sheet--modern .m-main .r-body {
+  gap: calc(12px * var(--resume-gap-scale, 1));
+}
+.resume-sheet--modern.resume-sheet--compact .m-main .r-body {
+  gap: calc(9px * var(--resume-gap-scale, 1));
+}
+.resume-sheet--modern .m-main .r-entries {
+  gap: calc(7.5px * var(--resume-gap-scale, 1));
+}
+.resume-sheet--modern .m-main .r-bullets {
+  gap: calc(1.5px * var(--resume-gap-scale, 1));
+}
+.resume-sheet--modern .m-role {
+  margin: 2px 0 0;
+  font-size: calc(13px * var(--resume-font-scale, 1));
+  font-weight: 600;
+  color: var(--resume-accent, #2447b3);
+}
+
+/* ========================================================
+   LAYOUT 3: FRESHER — Bold Top Banner + Timeline + Project Cards
+   ======================================================== */
+.resume-sheet--fresher {
+  font-family: var(--font-sans);
+  padding: 0;
+}
+
+.resume-sheet--fresher .f-banner {
+  background: var(--resume-accent, #2447b3);
+  color: #ffffff;
+  padding: 30px 42px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.resume-sheet--fresher.resume-sheet--compact .f-banner {
+  padding: 20px 34px;
+}
+.resume-sheet--fresher.resume-sheet--embedded .f-banner {
+  padding: 18px 20px;
+}
+.resume-sheet--fresher .f-banner__info {
+  min-width: 0;
+  flex: 1;
+}
+.resume-sheet--fresher .f-banner .r-name {
+  color: #ffffff;
+}
+.resume-sheet--fresher .f-contact {
+  margin: 6px 0 0;
+  font-size: calc(12.5px * var(--resume-font-scale, 1));
+  color: rgba(255, 255, 255, 0.92);
+  overflow-wrap: anywhere;
+}
+.resume-sheet--fresher .f-links {
+  margin: 4px 0 0;
+  font-size: calc(12px * var(--resume-font-scale, 1));
+  color: rgba(255, 255, 255, 0.95);
+}
+.resume-sheet--fresher .f-links a {
+  color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.resume-sheet--fresher .f-photo {
+  border: 2px solid rgba(255, 255, 255, 0.75);
+  border-radius: 10px;
+}
+.resume-sheet--fresher .f-photo--initials {
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+}
+
+.resume-sheet--fresher .f-content {
+  padding: 28px 42px 34px;
+}
+.resume-sheet--fresher.resume-sheet--compact .f-content {
+  padding: 18px 34px 24px;
+}
+.resume-sheet--fresher.resume-sheet--spacious .f-content {
+  padding: 34px 46px 40px;
+}
+.resume-sheet--fresher.resume-sheet--embedded .f-content {
+  padding: 16px 20px 18px;
+}
+
+.resume-sheet--fresher .r-heading {
+  display: inline-block;
+  width: fit-content;
+  color: var(--resume-accent, #2447b3);
+  border-bottom: 2px solid var(--resume-accent, #2447b3);
+  padding-bottom: 2px;
+}
+
+/* Education Timeline */
+.resume-sheet--fresher .r-timeline {
+  border-left: 2px solid #d5dceb;
+  padding-left: 16px;
+  margin-left: 5px;
+  gap: 12px;
+}
+.resume-sheet--fresher .r-timeline-item {
+  position: relative;
+}
+.resume-sheet--fresher .r-timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -22px;
+  top: 6px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--resume-accent, #2447b3);
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 1px var(--resume-accent, #2447b3);
+}
+
+/* 2-Column Project Cards */
+.resume-sheet--fresher .r-projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.resume-sheet--fresher .r-projects-grid > .r-project-card:only-child {
+  grid-column: 1 / -1;
+}
+.resume-sheet--fresher .r-project-card {
+  border: 1px solid #d8e0ed;
+  border-top: 3px solid var(--resume-accent, #2447b3);
+  border-radius: 6px;
+  padding: 10px 12px;
+  background: #fafbfe;
+}
+.resume-sheet--fresher .r-project-card__head {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.resume-sheet--fresher .r-tech-line {
+  font-size: calc(11.3px * var(--resume-font-scale, 1));
+  font-weight: 600;
+  color: var(--resume-accent, #2447b3);
+  margin-top: 2px;
+}
+.resume-sheet--fresher .r-project-card .r-bullets {
+  padding-left: 15px;
+  margin-top: 5px;
+  font-size: calc(12.2px * var(--resume-font-scale, 1));
+}
+
+/* Dual Footer Strip (Skills + Hobbies side by side) */
+.resume-sheet--fresher .f-dual-strip {
+  display: grid;
+  grid-template-columns: 1.25fr 0.85fr;
+  gap: 20px;
+  padding-top: 10px;
+  border-top: 1px solid #d8e0ed;
+}

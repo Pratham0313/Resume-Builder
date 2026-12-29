@@ -1,0 +1,308 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Editor (Mobile) — DraftPaper</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ink': '#1B2430',
+        'ink-muted': '#565F6D',
+        'desk': '#E9EDF2',
+        'desk-hover': '#DCE2EA',
+        'paper': '#FFFFFF',
+        'pen': '#2447B3',
+        'on-pen': '#FFFFFF',
+        'pen-container': '#EFEFFF',
+        'on-pen-container': '#001551',
+        'ok': '#1E7A4C',
+        'on-ok': '#FFFFFF',
+        'ok-container': '#EBF7F0',
+        'on-ok-container': '#00391F',
+        'warn': '#A8432A',
+        'on-warn': '#FFFFFF',
+        'warn-container': '#FFEDE9',
+        'on-warn-container': '#621100',
+        'outline': '#8891A0',
+        'outline-variant': '#D0D7E2',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Source Sans 3"', 'sans-serif'],
+        'headline': ['"Source Sans 3"', 'sans-serif'],
+        'title': ['"Source Sans 3"', 'sans-serif'],
+        'body': ['"Source Sans 3"', 'sans-serif'],
+        'label': ['"Source Sans 3"', 'sans-serif'],
+        'resume': ['"Source Sans 3"', 'sans-serif'],
+        'serif': ['"Source Serif 4"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['13px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'resume-name': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'serif-name': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'resume-heading': ['13px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'resume-body': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'serif-body': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'resume-meta': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-desk text-ink font-body min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Mobile Top Bar: Step 2 of 6 | Saved ✓ -->
+  <header class="bg-paper border-b border-outline-variant sticky top-0 z-20">
+    <div class="px-lg min-h-14 flex items-center justify-between gap-md">
+      <div class="flex items-center gap-sm">
+        <a href="../home/Home.html" aria-label="Back to Home" class="inline-flex items-center justify-center min-w-11 min-h-11 -ml-sm rounded text-ink hover:bg-desk focus-visible:outline focus-visible:outline-2 focus-visible:outline-pen">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        </a>
+        <span id="mobile-step-label" data-design-text-token="label-lg" class="font-label text-label-lg text-ink tabular-nums">Step 2 of 6</span>
+      </div>
+
+      <div role="status" aria-live="polite" class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-ok-container text-ok font-label text-label-sm">
+        <span class="material-symbols-outlined text-body-sm" aria-hidden="true">check</span>
+        <span id="mobile-save-label" data-design-text-token="label-sm">Saved</span>
+      </div>
+    </div>
+
+    <!-- Segmented [ Edit ] [ Preview ] Toggle -->
+    <div class="px-lg pb-md">
+      <div role="tablist" aria-label="Editor view" class="grid grid-cols-2 gap-xs p-xs rounded bg-desk border border-outline-variant">
+        <button id="tab-edit" role="tab" aria-selected="true" type="button" onclick="setMode(&#39;edit&#39;)" class="min-h-11 rounded bg-paper text-pen font-label text-label-md border border-outline-variant focus-visible:outline focus-visible:outline-2 focus-visible:outline-pen">
+          <span data-design-text-token="label-md">Edit</span>
+        </button>
+        <button id="tab-preview" role="tab" aria-selected="false" type="button" onclick="setMode(&#39;preview&#39;)" class="min-h-11 rounded text-ink-muted font-label text-label-md hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-pen">
+          <span data-design-text-token="label-md">Preview</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content (with bottom padding for fixed Back/Next bar) -->
+  <main class="flex-1 px-lg py-xl pb-3xl flex flex-col gap-lg">
+
+    <!-- Edit Mode: One Task Per Screen (Education) -->
+    <section id="mobile-edit" class="flex flex-col gap-lg">
+      <div>
+        <h1 id="mobile-section-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-ink">Education</h1>
+        <p id="mobile-section-sub" data-design-text-token="body-sm" class="font-body text-body-sm text-ink-muted">Add your school and degree. Use arrows to reorder.</p>
+      </div>
+
+      <!-- Undo Banner -->
+      <div id="mobile-undo" hidden role="status" class="flex items-center justify-between gap-md px-md py-sm rounded bg-ink text-paper">
+        <span id="mobile-undo-text" data-design-text-token="body-sm" class="font-body text-body-sm">Removed education entry.</span>
+        <button type="button" onclick="undoMobileDelete()" class="inline-flex items-center min-h-11 px-md rounded font-label text-label-md text-pen-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-paper">
+          <span data-design-text-token="label-md">Undo</span>
+        </button>
+      </div>
+
+      <div id="mobile-edu-list" class="flex flex-col gap-md">
+        <!-- Repeating Education Card -->
+        <article id="edu-card-1" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-paper border border-outline-variant rounded-md p-lg flex flex-col gap-md">
+          <header class="flex items-center justify-between gap-sm border-b border-outline-variant pb-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-ink">Education 1</span>
+            <div class="flex items-center gap-xs">
+              <button type="button" onclick="moveMobileCard(this, -1)" aria-label="Move education up" class="inline-flex items-center justify-center min-w-11 min-h-11 rounded border border-outline-variant bg-paper text-ink hover:bg-desk focus-visible:outline focus-visible:outline-2 focus-visible:outline-pen">
+                <span class="material-symbols-outlined text-title-md">arrow_upward</span>
+              </button>
+              <button type="button" onclick="moveMobileCard(this, 1)" aria-label="Move education down" class="inline-flex items-center justify-center min-w-11 min-h-11 rounded border border-outline-variant bg-paper text-ink hover:bg-desk focus-visible:outline focus-visible:outline-2 focus-visible:outline-pen">
+                <span class="material-symbols-outlined text-title-md">arrow_downward</span>
+              </button>
+              <button type="button" onclick="deleteMobileCard(this)" aria-label="Delete education" class="inline-flex items-center justify-center min-w-11 min-h-11 rounded border border-outline-variant bg-paper text-warn hover:bg-warn-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-warn">
+                <span class="material-symbols-outlined text-title-md">delete</span>
+              </button>
+            </div>
+          </header>
+
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-xs w-full">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-ink">College or university</span>
+            <input type="text" value="University of Washington" placeholder="University of Washington" oninput="flashMobileSave()" class="w-full min-h-11 px-md py-sm rounded bg-paper border border-outline text-ink font-body text-body-lg placeholder:text-ink-muted focus:border-pen focus:outline focus:outline-2 focus:outline-pen">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-ink-muted">Example: University of Washington</span>
+          </label>
+
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-xs w-full">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-ink">Degree</span>
+            <input type="text" value="B.S. in Computer Science" placeholder="B.S. in Computer Science" oninput="flashMobileSave()" class="w-full min-h-11 px-md py-sm rounded bg-paper border border-outline text-ink font-body text-body-lg placeholder:text-ink-muted focus:border-pen focus:outline focus:outline-2 focus:outline-pen">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-ink-muted">Example: B.S. in Computer Science</span>
+          </label>
+
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-xs w-full">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-ink">Years attended</span>
+            <input type="text" value="2018 – 2022" placeholder="2018 – 2022" oninput="flashMobileSave()" class="w-full min-h-11 px-md py-sm rounded bg-paper border border-outline text-ink font-body text-body-lg placeholder:text-ink-muted focus:border-pen focus:outline focus:outline-2 focus:outline-pen">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-ink-muted">Example: 2018 – 2022</span>
+          </label>
+        </article>
+      </div>
+
+      <button onclick="addMobileEdu()" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-sm min-h-11 px-lg py-md rounded bg-pen-container text-pen font-label text-label-lg hover:bg-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-pen">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+        <span data-design-text-token="label-lg">Add education</span>
+      </button>
+    </section>
+
+    <!-- Preview Mode (hidden on load) -->
+    <section id="mobile-preview" hidden class="flex flex-col gap-md">
+      <p data-design-text-token="label-sm" class="font-label text-label-sm text-ink-muted">Live A4 preview · Single column</p>
+      <article class="bg-paper rounded-sm p-xl border border-outline-variant shadow-lg flex flex-col gap-md">
+        <header class="border-b-2 border-ink pb-sm">
+          <h2 id="m-prev-name" data-design-text-token="resume-name" class="font-resume text-resume-name text-ink">Priya Nair</h2>
+          <p id="m-prev-contact" data-design-text-token="resume-meta" class="font-resume text-resume-meta text-ink-muted">Seattle, WA · priya.nair@gmail.com · (206) 555-0194</p>
+        </header>
+        <div>
+          <h3 data-design-text-token="resume-heading" class="font-resume text-resume-heading uppercase text-pen">Education</h3>
+          <p data-design-text-token="label-md" class="font-resume text-label-md text-ink">University of Washington</p>
+          <p data-design-text-token="resume-body" class="font-resume text-resume-body text-ink">B.S. in Computer Science · 2018 – 2022</p>
+        </div>
+        <div>
+          <h3 data-design-text-token="resume-heading" class="font-resume text-resume-heading uppercase text-pen">Experience</h3>
+          <p data-design-text-token="label-md" class="font-resume text-label-md text-ink">Software Engineer · Northwind Health</p>
+          <p data-design-text-token="resume-body" class="font-resume text-resume-body text-ink">Built accessible patient intake forms in TypeScript, cutting completion time by 28%.</p>
+        </div>
+      </article>
+    </section>
+
+  </main>
+
+  <!-- Fixed Bottom Bar: [ Back ] [ Next ] -->
+  <footer class="fixed bottom-0 inset-x-0 z-30 bg-paper border-t border-outline-variant px-lg py-md">
+    <div class="grid grid-cols-2 gap-md">
+      <button id="mobile-back-btn" onclick="stepMobile(-1)" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center min-h-11 px-lg py-sm rounded bg-paper border border-outline-variant text-ink font-label text-label-lg hover:bg-desk focus-visible:outline focus-visible:outline-2 focus-visible:outline-pen">
+        <span data-design-text-token="label-lg">Back</span>
+      </button>
+      <a id="mobile-home-link" href="../home/Home.html" hidden data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center min-h-11 px-lg py-sm rounded bg-paper border border-outline-variant text-ink font-label text-label-lg hover:bg-desk focus-visible:outline focus-visible:outline-2 focus-visible:outline-pen">
+        <span data-design-text-token="label-lg">Back</span>
+      </a>
+      <button id="mobile-next-btn" onclick="stepMobile(1)" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center min-h-11 px-lg py-sm rounded bg-pen text-on-pen font-label text-label-lg hover:bg-on-pen-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pen">
+        <span data-design-text-token="label-lg">Next</span>
+      </button>
+      <a id="mobile-download-link" href="../download/Download.html" hidden data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center min-h-11 px-lg py-sm rounded bg-pen text-on-pen font-label text-label-lg hover:bg-on-pen-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pen">
+        <span data-design-text-token="label-lg">Download</span>
+      </a>
+    </div>
+  </footer>
+
+  <script>
+    var mobileStep = 2;
+    var mobileRemoved = null;
+    var stepNames = ['Personal', 'Education', 'Experience', 'Skills', 'Projects', 'Summary'];
+
+    function flashMobileSave() {
+      var lbl = document.getElementById('mobile-save-label');
+      lbl.textContent = 'Saving...';
+      setTimeout(function () { lbl.textContent = 'Saved'; }, 250);
+    }
+
+    function setMode(mode) {
+      var isEdit = mode === 'edit';
+      document.getElementById('mobile-edit').hidden = !isEdit;
+      document.getElementById('mobile-preview').hidden = isEdit;
+      var tabEdit = document.getElementById('tab-edit');
+      var tabPreview = document.getElementById('tab-preview');
+      tabEdit.setAttribute('aria-selected', isEdit ? 'true' : 'false');
+      tabPreview.setAttribute('aria-selected', !isEdit ? 'true' : 'false');
+      tabEdit.className = isEdit
+        ? 'min-h-11 rounded bg-paper text-pen font-label text-label-md border border-outline-variant focus-visible:outline focus-visible:outline-2 focus-visible:outline-pen'
+        : 'min-h-11 rounded text-ink-muted font-label text-label-md hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-pen';
+      tabPreview.className = !isEdit
+        ? 'min-h-11 rounded bg-paper text-pen font-label text-label-md border border-outline-variant focus-visible:outline focus-visible:outline-2 focus-visible:outline-pen'
+        : 'min-h-11 rounded text-ink-muted font-label text-label-md hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-pen';
+    }
+
+    function stepMobile(delta) {
+      mobileStep = Math.max(1, Math.min(6, mobileStep + delta));
+      document.getElementById('mobile-step-label').textContent = 'Step ' + mobileStep + ' of 6';
+      document.getElementById('mobile-section-title').textContent = stepNames[mobileStep - 1];
+      document.getElementById('mobile-back-btn').hidden = mobileStep === 1;
+      document.getElementById('mobile-home-link').hidden = mobileStep !== 1;
+      document.getElementById('mobile-next-btn').hidden = mobileStep === 6;
+      document.getElementById('mobile-download-link').hidden = mobileStep !== 6;
+    }
+
+    function moveMobileCard(btn, dir) {
+      var card = btn.closest('article');
+      var parent = card.parentElement;
+      if (dir < 0 && card.previousElementSibling) parent.insertBefore(card, card.previousElementSibling);
+      if (dir > 0 && card.nextElementSibling) parent.insertBefore(card.nextElementSibling, card);
+      flashMobileSave();
+    }
+
+    function deleteMobileCard(btn) {
+      var card = btn.closest('article');
+      mobileRemoved = { node: card, parent: card.parentElement, next: card.nextElementSibling };
+      card.remove();
+      document.getElementById('mobile-undo').hidden = false;
+      flashMobileSave();
+    }
+
+    function undoMobileDelete() {
+      if (!mobileRemoved) return;
+      mobileRemoved.parent.insertBefore(mobileRemoved.node, mobileRemoved.next);
+      mobileRemoved = null;
+      document.getElementById('mobile-undo').hidden = true;
+      flashMobileSave();
+    }
+
+    function addMobileEdu() {
+      var list = document.getElementById('mobile-edu-list');
+      var count = list.children.length + 1;
+      var card = document.createElement('article');
+      card.className = 'bg-paper border border-outline-variant rounded-md p-lg flex flex-col gap-md';
+      card.innerHTML = '<header class="flex items-center justify-between gap-sm border-b border-outline-variant pb-sm"><span class="font-label text-label-md text-ink">Education ' + count + '</span><div class="flex items-center gap-xs"><button type="button" onclick="moveMobileCard(this, -1)" aria-label="Move education up" class="inline-flex items-center justify-center min-w-11 min-h-11 rounded border border-outline-variant bg-paper text-ink hover:bg-desk"><span class="material-symbols-outlined text-title-md">arrow_upward</span></button><button type="button" onclick="moveMobileCard(this, 1)" aria-label="Move education down" class="inline-flex items-center justify-center min-w-11 min-h-11 rounded border border-outline-variant bg-paper text-ink hover:bg-desk"><span class="material-symbols-outlined text-title-md">arrow_downward</span></button><button type="button" onclick="deleteMobileCard(this)" aria-label="Delete education" class="inline-flex items-center justify-center min-w-11 min-h-11 rounded border border-outline-variant bg-paper text-warn hover:bg-warn-container"><span class="material-symbols-outlined text-title-md">delete</span></button></div></header><label class="flex flex-col gap-xs w-full"><span class="font-label text-label-md text-ink">College or university</span><input type="text" placeholder="Bellevue College" oninput="flashMobileSave()" class="w-full min-h-11 px-md py-sm rounded bg-paper border border-outline text-ink font-body text-body-lg"></label><label class="flex flex-col gap-xs w-full"><span class="font-label text-label-md text-ink">Degree</span><input type="text" placeholder="Certificate in Web Design" oninput="flashMobileSave()" class="w-full min-h-11 px-md py-sm rounded bg-paper border border-outline text-ink font-body text-body-lg"></label>';
+      list.appendChild(card);
+      flashMobileSave();
+    }
+  </script>
+
+
+</body></html>
