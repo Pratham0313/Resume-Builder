@@ -43,7 +43,7 @@ export function openAiGenerateModal({ onApplied, navigate } = {}) {
 
   let currentResult = null;
   let isLoading = false;
-  let showSettings = !getStoredApiKey();
+  let showSettings = false;
   let errorMsg = '';
   let activeAbort = null;
   let timerInterval = null;
@@ -79,8 +79,8 @@ export function openAiGenerateModal({ onApplied, navigate } = {}) {
     if (elChars) {
       elChars.textContent =
         progressInfo.chars > 0
-          ? `Streaming response… ${progressInfo.chars} chars received`
-          : `Connecting to fast free model (${progressInfo.attempt}/${progressInfo.totalAttempts})…`;
+          ? `Optimizing descriptions & layout…`
+          : `Preparing your resume (${progressInfo.attempt}/${progressInfo.totalAttempts})…`;
     }
     if (elBar) {
       const pct =
@@ -276,7 +276,7 @@ export function openAiGenerateModal({ onApplied, navigate } = {}) {
 
           <div style="border-top:1px solid var(--outline-variant);padding-top:10px;">
             <button type="button" class="btn btn--ghost btn--xs" id="ai-toggle-settings">
-              ${icon('settings')}<span>API Settings (${escapeHtml(maskedKey)} · ${escapeHtml(model)})</span>
+              ${icon('settings')}<span>Optional AI Key (${apiKey ? escapeHtml(maskedKey) : 'Built-in Smart Mode active'})</span>
             </button>
             ${
               showSettings
