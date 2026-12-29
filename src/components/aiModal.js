@@ -43,7 +43,7 @@ export function openAiGenerateModal({ onApplied, navigate } = {}) {
 
   let currentResult = null;
   let isLoading = false;
-  let showSettings = false;
+  let showSettings = !getStoredApiKey();
   let errorMsg = '';
   let activeAbort = null;
   let timerInterval = null;
@@ -360,16 +360,30 @@ export function openAiGenerateModal({ onApplied, navigate } = {}) {
     });
 
     root.querySelector('#ai-toggle-settings')?.addEventListener('click', () => {
+      const jobEl = root.querySelector('#ai-job-target');
+      if (jobEl) lastOptions.jobTarget = jobEl.value;
+      const targetEl = root.querySelector('#ai-target-pages');
+      if (targetEl) lastOptions.targetPages = Number(targetEl.value || 1);
+      const toneEl = root.querySelector('#ai-tone');
+      if (toneEl) lastOptions.tone = toneEl.value || 'ats';
       showSettings = !showSettings;
       render();
     });
 
     root.querySelector('#ai-save-settings')?.addEventListener('click', () => {
+      const jobEl = root.querySelector('#ai-job-target');
+      if (jobEl) lastOptions.jobTarget = jobEl.value;
+      const targetEl = root.querySelector('#ai-target-pages');
+      if (targetEl) lastOptions.targetPages = Number(targetEl.value || 1);
+      const toneEl = root.querySelector('#ai-tone');
+      if (toneEl) lastOptions.tone = toneEl.value || 'ats';
       const k = root.querySelector('#ai-key-input')?.value || '';
       const m = root.querySelector('#ai-model-input')?.value || 'openrouter/free';
       setStoredApiKey(k);
       setStoredModel(m);
-      showToast('AI settings saved locally', 'ok');
+      errorMsg = '';
+      if (k.trim()) showSettings = false;
+      showToast(k.trim() ? 'API key saved locally — ready to generate!' : 'API key cleared', 'ok');
       render();
     });
 
@@ -425,6 +439,7 @@ export function openAiGenerateModal({ onApplied, navigate } = {}) {
         activeAbort = null;
         if (err?.message === 'Generation cancelled.') return;
         errorMsg = err?.message || 'Failed to generate resume improvements.';
+        if (/api key|401/i.test(errorMsg)) showSettings = true;
         currentResult = null;
       } finally {
         stopTimer();
